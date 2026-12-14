@@ -5,9 +5,11 @@ Port de **Extreme Tux Racer 0.8.4** a PortMaster, probado en RG40XX H
 original: evento Tux Racer Classics, Canadian Cup y Swiss Cup que se
 desbloquean ganando, y modo práctica con pistas sueltas.
 
-![Portada](images/cover.png)
-![Menú en español](images/menu.png)
-![Carrera](images/carrera.png)
+![Extreme Tux Racer](https://a.fsdn.com/con/app/proj/extremetuxracer/screenshots/ETR4.png)
+![Extreme Tux Racer, carrera](https://a.fsdn.com/con/app/proj/extremetuxracer/screenshots/ETR3.png)
+![Extreme Tux Racer, pista](https://a.fsdn.com/con/app/proj/extremetuxracer/screenshots/ETR2.png)
+
+*Capturas oficiales del proyecto Extreme Tux Racer en SourceForge.*
 
 Juego original: https://sourceforge.net/projects/extremetuxracer/
 

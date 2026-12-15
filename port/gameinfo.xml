@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./ExtremeTuxRacer.sh</path>
+    <name>Extreme Tux Racer</name>
+    <desc>Tux se desliza montana abajo recogiendo arenques en este clasico de carreras 3D. Port a PortMaster con menus en espanol y controles de mando nativos.</desc>
+    <releasedate>20261214T000000</releasedate>
+    <developer>Extreme Tux Racer Team</developer>
+    <publisher>Extreme Tux Racer Team</publisher>
+    <genre>Racing</genre>
+    <image>./extremetuxracer/cover.png</image>
+  </game>
+</gameList>

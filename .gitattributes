@@ -1,0 +1,2 @@
+shim/stb_*.h linguist-vendored
+*.md linguist-documentation

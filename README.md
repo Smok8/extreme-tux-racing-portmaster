@@ -53,12 +53,27 @@ OGG/WAV. El juego solo recibe un parche pequeño
 (`patches/0001-portmaster.patch`): fuera GLX, rutas por entorno,
 640×480 forzado y layout 480p.
 
-Detalle completo, compilación y pruebas en [BUILD.md](BUILD.md).
+Detalle completo en [COMO-SE-HIZO.md](COMO-SE-HIZO.md) (decisiones,
+diagnóstico v1→v2 y matriz de pruebas) y [BUILD.md](BUILD.md)
+(compilación, dependencias y empaquetado). El repo incluye el shim
+completo (`shim/`, con los stb_* de dominio público), el parche,
+`build.sh`, `assemble.py` y el lanzador en `port/`.
+
+## ✅ Estado (v2, 2026-12-14)
+
+- Descarga en la [release v2](../../releases):
+  `extremetuxracer-portmaster-v2.zip`, 44,0 MB,
+  MD5 `7b35588e3dec16fb508b9ec6f83026af`,
+  SHA-256 `4e123468e8d75de79c5f38e12fbf407b55608f8831e671e077dd5d90c0a88ad8`.
+- Confirmado en RG40XX H (Knulli): música y A confirma / B atrás
+  según rótulos de la consola. La v1 salía al menú al confirmar
+  (A/B intercambiados) y no tenía sonido; la v2 lo corrige.
+- Progresión original intacta: las copas se desbloquean ganando.
 
 ## ⚠️ Limitaciones conocidas
 
 - Probado en RG40XX H con Knulli; otras consolas PortMaster deberían
-  funcionar pero no están verificadas.
+  funcionar pero no están verificadas. FPS en Mali sin veredicto aún.
 - Si algo falla, el registro queda en `extremetuxracer/log.txt`.
 
 ## 📜 Licencia y créditos

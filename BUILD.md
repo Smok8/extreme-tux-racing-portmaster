@@ -1,8 +1,11 @@
 # Extreme Tux Racer 0.8.4 → PortMaster — BUILD
 
 Porter: **Smok**. Objetivo: RG40XX H (H700, Mali-G31, 1 GB, Knulli,
-640x480). Paquete: `extremetuxracer-portmaster-v1.zip`
-(483 entradas, 43,9 MB, MD5 `f5a77008dba01aef3b3214ca3f91fae4`).
+640x480). Paquete vigente: `extremetuxracer-portmaster-v2.zip`
+(483 entradas, 44,0 MB, MD5 `7b35588e3dec16fb508b9ec6f83026af`,
+SHA-256 `4e123468e8d75de79c5f38e12fbf407b55608f8831e671e077dd5d90c0a88ad8`).
+La v1 (MD5 `f5a77008dba01aef3b3214ca3f91fae4`) quedó superada el mismo
+día tras la primera prueba en hardware; ver sección v2 al final.
 
 ## 1. ¿Ya existía en PortMaster?
 
@@ -91,8 +94,9 @@ upstream con teclado.
 ```bash
 ./build.sh x86     # pruebas en VM (Xvfb + Mesa)
 ./build.sh arm64   # consola: aarch64-linux-gnu-g++ -std=c++14
-python3 assemble.py v1
-python3 ~/workspace/terminal/tools/autoinstall-check.py extremetuxracer-portmaster-v1.zip
+python3 assemble.py v2
+# validador autoinstall del taller (port.json version 4, estructura):
+python3 autoinstall-check.py extremetuxracer-portmaster-v2.zip
 ```
 
 - C++14 obligatorio: el macro `clamp` del juego choca con `std::clamp`
@@ -122,8 +126,9 @@ existe (es_ES, detalle 3, 60 fps; tus cambios no se pisan), helper
 libgl de PortMaster con fallback al gl4es empaquetado,
 `SDL_VIDEO_GL/EGL_DRIVER` al gl4es del port, `LIBGL_ES=1 BATCH=1
 NOERROR=1 FASTMATH=1 VSYNC=1`, `LIBGL_FPS=1` por defecto para medir en
-la primera prueba (`ETR_LIBGL_FPS=0` lo apaga), audio SDL en capas
-sondeadas pulse → pipewire → ALSA con plugin del firmware
+la primera prueba (`ETR_LIBGL_FPS=0` lo apaga), audio SDL: en v2 `auto` = ALSA con plugin
+PipeWire del firmware si está (el SDL de Knulli no trae driver PulseAudio;
+ver sección v2), con reintento alsa → dummy en el shim
 (`ETR_AUDIO=auto|pulse|pipewire|alsa|dummy|off`), gobernador
 performance. Sin gptokeyb: el mando es nativo.
 
@@ -153,18 +158,22 @@ SDL, `ETR_SHOT` capturas por frame) para recorrer pantallas sin manos.
 - **Paquete**: validador autoinstall OK (`port.json` version 4 fijo),
   MD5 verificado tras subirlo al Oracle, sin libs diminutas.
 
-## 8. Lo que solo puede probar la consola
+## 8. Estado tras la prueba en hardware (v2, 2026-12-14)
 
-- KMSDRM + gl4es sobre Mali-G31: arranque, fps reales (log con
-  `LIBGL_FPS`), vsync y que no haya artefactos en skybox/nieve.
-- Mando físico H700: que A/B no salgan cambiados con el mapeo de
-  Knulli y que el stick se sienta bien (deadzone 0.2 upstream).
-- Audio real por pulse/pipewire/ALSA del firmware (en pruebas: dummy).
-- Instalación autoinstall limpia, portada tras escaneo de librería y
-  guardado de jugadores/puntuaciones entre sesiones.
+Confirmado en RG40XX H (Knulli) con la v2: hay música y A acepta /
+B va atrás según los rótulos Nintendo de la consola. La progresión
+original de copas desbloqueables se mantiene tal cual, sin versión
+con todo desbloqueado.
+
+Sin veredicto todavía:
+
+- FPS reales en Mali-G31 y sensación del stick en carrera larga.
+- Otras consolas/firmwares PortMaster (ROCKNIX, ArkOS…): no probadas.
+- Guardado de jugadores/puntuaciones entre sesiones a largo plazo.
 
 Si algo falla, el log queda en `extremetuxracer/log.txt` con la ruta
-de audio elegida, el `ldd` completo y los fps de gl4es.
+de audio elegida, el `ldd` completo, los checkpoints `[etr]` y los
+fps de gl4es.
 
 ## v2 (2026-12-14, log de hardware RG40XX H)
 

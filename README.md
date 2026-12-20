@@ -1,5 +1,10 @@
 # 🐧 Extreme Tux Racer para PortMaster
 
+📸 **Capturas del port (640×480):**
+
+![Portada](screenshots/cover.png)
+![En juego](screenshots/screenshot.png)
+
 Port de **Extreme Tux Racer 0.8.4** a PortMaster, probado en RG40XX H
 (H700, Mali-G31, Knulli, 640×480). Juego completo, con su progresión
 original: evento Tux Racer Classics, Canadian Cup y Swiss Cup que se
